@@ -38,7 +38,7 @@
                     <button type="submit" class="btn btn-success w-100">Daftar</button>
 
                     <div class="text-center mt-3">
-                        <a href="{{ route('login') }}">Sudah punya akun?</a>
+                        <a href="{{ route('login') }}">Login</a>
                     </div>
                 </form>
 

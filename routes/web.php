@@ -4,15 +4,17 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AkunController;
 use App\Http\Controllers\HomeController;
+use Illuminate\Support\Facades\Route;
 
 // ================= PEMBELI =================
-Route::get('/', [ProductController::class, 'index'])->name('home');
 
+Route::get('/', [ProductController::class, 'index'])->name('home');
 Route::get('/produk/{product}', [ProductController::class, 'show'])
     ->name('public.products.show');
-
 Route::get('/hubungi', function () { return view('products.public.hubungi');})
     ->name('hubungi');
+Route::get('/katalog', [ProductController::class, 'katalog'])
+    ->name('products.katalog');
 
 
 // ================= AUTH =================

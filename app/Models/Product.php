@@ -13,7 +13,9 @@ class Product extends Model
     'gambar',
     'nama_produk',
     'deskripsi',
-    'harga'
+    'harga',
+    'stok',
+    'kategori'
 ];
 
 }

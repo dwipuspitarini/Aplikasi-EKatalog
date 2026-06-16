@@ -18,6 +18,8 @@
                     <th scope="col">NAMA PRODUK</th>
                     <th scope="col">HARGA</th>
                     <th scope="col">DESKRIPSI</th>
+                    <th scope="col">STOK</th>
+                    <th scope="col">KATEGORI</th>
                     <th scope="col" style="width: 20%">ACTIONS</th>
                 </tr>
             </thead>
@@ -38,7 +40,8 @@
                         <td>
                             {!! $product->deskripsi !!}
                         </td>
-
+                        <td>{{ $product->stok }}</td>
+                        <td>{{ $product->kategori }}</td>
                         <td class="text-center">
                             <form onsubmit="return confirm('Apakah Anda Yakin ?');"
                                   action="{{ route('products.destroy', $product->id) }}"

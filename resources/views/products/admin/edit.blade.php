@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Katalog Produk')
 
@@ -65,7 +65,53 @@
                                     </div>
                                 </div>
                             </div>
-
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">STOK PRODUK</label>
+                                <input type="text" class="form-control @error('stok') is-invalid @enderror" name="stok" value="{{ old('stok', $product->stok) }}" placeholder="Masukkan Stok Produk">
+                            
+                                <!-- error message untuk title -->
+                                @error('stok')
+                                    <div class="alert alert-danger mt-2">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">KATEGORI</label>
+                                <select class="form-control @error('kategori') is-invalid @enderror" name="kategori">
+                                    <option value="">-- Pilih Kategori Produk --</option>
+                                    <option value="Material Bangunan" {{ old('kategori', $product->kategori ?? '') == 'Material Bangunan' ? 'selected' : '' }}>
+                                        Material Bangunan
+                                    </option>
+                                    <option value="Cat" {{ old('kategori', $product->kategori ?? '') == 'Cat' ? 'selected' : '' }}>
+                                        Cat
+                                    </option>
+                                    <option value="Tandon & Plumbing" {{ old('kategori', $product->kategori ?? '') == 'Tandon & Plumbing' ? 'selected' : '' }}>
+                                        Tandon & Plumbing
+                                    </option>
+                                    <option value="Semen & Perekat" {{ old('kategori', $product->kategori ?? '') == 'Semen & Perekat' ? 'selected' : '' }}>
+                                        Semen & Perekat
+                                    </option>
+                                    <option value="Perkakas" {{ old('kategori', $product->kategori ?? '') == 'Perkakas' ? 'selected' : '' }}>
+                                        Perkakas
+                                    </option>
+                                    <option value="Besi & Baja" {{ old('kategori', $product->kategori ?? '') == 'Besi & Baja' ? 'selected' : '' }}>
+                                        Besi & Baja
+                                    </option>
+                                    <option value="Atap & Rangka Atap" {{ old('kategori', $product->kategori ?? '') == 'Atap & Rangka Atap' ? 'selected' : '' }}>
+                                        Atap & Rangka Atap
+                                    </option>
+                                    <option value="Alat Keselamatan" {{ old('kategori', $product->kategori ?? '') == 'Alat Keselamatan' ? 'selected' : '' }}>
+                                        Alat Keselamatan
+                                    </option>
+                                </select>
+                                @error('kategori')
+                                <div class="alert alert-danger mt-2">
+                                    {{ $message }}
+                                </div>
+                                @enderror
+                            </div>
+                            
                             <button type="submit" class="btn btn-md btn-primary me-3">UPDATE</button>
                             <button type="reset" class="btn btn-md btn-warning">RESET</button>
 

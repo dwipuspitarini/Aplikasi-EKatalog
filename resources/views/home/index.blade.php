@@ -27,5 +27,8 @@
         @endforelse
     </div>
 
-{{ $products->links() }}
+<div class="d-flex justify-content-center mt-4">
+    {{ $products->links() }}
+</div>
+
 @endsection

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Katalog Produk')
 
@@ -63,6 +63,37 @@
                                         @enderror
                                     </div>
                                 </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">STOK PRODUK</label>
+                                <input type="number" class="form-control @error('stok') is-invalid @enderror" name="stok" value="{{ old('stok') }}" placeholder="Masukkan Stok Produk">
+                            
+                                <!-- error message untuk title -->
+                                @error('stok')
+                                    <div class="alert alert-danger mt-2">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">KATEGORI</label>
+                                <select class="form-control @error('kategori') is-invalid @enderror" name="kategori">
+                                    <option value="">-- Pilih Kategori Produk --</option>
+                                    <option value="Material Bangunan" {{ old('kategori') == 'Material Bangunan' ? 'selected' : '' }}>Material Bangunan</option>
+                                    <option value="Semen & Perekat" {{ old('kategori') == 'Semen & Perekat' ? 'selected' : '' }}>Semen & Perekat</option>
+                                    <option value="Cat" {{ old('kategori') == 'Cat' ? 'selected' : '' }}>Cat</option>
+                                    <option value="Tandon & Plumbing" {{ old('kategori') == 'Tandon & Plumbing' ? 'selected' : '' }}>Tandon & Plumbing</option>
+                                    <option value="Perkakas" {{ old('kategori') == 'Perkakas' ? 'selected' : '' }}>Perkakas</option>
+                                    <option value="Besi & Baja" {{ old('kategori') == 'Besi & Baja' ? 'selected' : '' }}>Besi & Baja</option>
+                                    <option value="Atap & Rangka Atap" {{ old('kategori') == 'Atap & Rangka Atap' ? 'selected' : '' }}>Atap & Rangka Atap</option>
+                                    <option value="Alat Keselamatan" {{ old('kategori') == 'Alat Keselamatan' ? 'selected' : '' }}>Alat Keselamatan</option>
+                                </select>
+                                <!-- error message -->
+                                @error('kategori')
+                                <div class="alert alert-danger mt-2">
+                                    {{ $message }}
+                                </div>
+                                @enderror
                             </div>
 
                             <button type="submit" class="btn btn-md btn-primary me-3">SAVE</button>

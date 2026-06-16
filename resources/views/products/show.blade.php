@@ -1,9 +1,14 @@
-@extends('layouts.public')
+@php
+    $layout = auth()->check() ? 'layouts.admin' : 'layouts.public';
+@endphp
+
+@extends($layout)
 
 @section('content')
-<div class="row">
+{{-- Tambahkan pb-5 (padding bottom) agar ada jarak dengan footer di bawah --}}
+<div class="row pb-5">
     <div class="col-md-5">
-        <img src="{{ asset('/storage/products/'.$product->gambar) }}"
+        <img src="{{ asset('storage/products/'.$product->gambar) }}"
              class="img-fluid rounded">
     </div>
 
@@ -16,15 +21,32 @@
         <hr>
 
         <div>
-            {!! $product->deskripsi !!}
+            {!! nl2br(e($product->deskripsi)) !!}
         </div>
+        <hr>
+        <div>Stok : {{ $product->stok }}</div>
+        <hr>
+        {{-- 🔓 KHUSUS PUBLIC --}}
+        @guest
+        <div class="mt-3">
+            {{-- Tambahkan me-2 untuk jarak antar tombol --}}
+            <a href="https://wa.me/62811288597?text=Halo,%20saya%20ingin%20memesan%20produk%20{{ urlencode($product->nama_produk) }}"
+               class="btn btn-success me-2"
+               target="_blank">
+                Pesan via WhatsApp
+            </a>
+
+            <a href="{{ route('home') }}" class="btn btn-secondary">
+                Kembali ke Home
+            </a>
+        </div>
+        @endguest
 
         {{-- 🔐 KHUSUS ADMIN --}}
         @auth
-        <hr>
         <div class="mt-3">
             <a href="{{ route('products.edit', $product->id) }}"
-               class="btn btn-warning">
+               class="btn btn-warning me-2">
                 Edit
             </a>
 

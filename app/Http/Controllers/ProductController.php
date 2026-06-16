@@ -10,30 +10,20 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request)
 {
     $search = $request->search;
-
     $products = Product::when($search, function ($query, $search) {
         $query->where('nama_produk', 'like', "%{$search}%")
               ->orWhere('deskripsi', 'like', "%{$search}%");
-    })
-    ->latest()
-    ->paginate(10);
+    })->latest()->paginate(10);
 
-    // agar search tidak hilang saat pagination
-    $products->appends(['search' => $search]);
-
-    // =========================
-    // JIKA BELUM LOGIN (PEMBELI)
-    // =========================
+    // JIKA USER TIDAK LOGIN (TAMPILAN PUBLIK)
     if (!auth()->check()) {
-        return view('products.public.index', compact('products'));
+        return view('welcome', compact('products')); // <--- HARUS 'welcome'
     }
 
-    // =========================
-    // JIKA LOGIN (ADMIN)
-    // =========================
+    // JIKA ADMIN LOGIN
     return view('products.admin.index', compact('products'));
 }
 
@@ -52,6 +42,8 @@ class ProductController extends Controller
             'nama_produk'  => 'required',
             'deskripsi'    => 'required',
             'harga'        => 'required|numeric',
+            'stok'        => 'required|numeric',
+            'kategori'        => 'required',
         ]);
 
         //upload image
@@ -63,7 +55,9 @@ class ProductController extends Controller
             'gambar'         => $image->hashName(),
             'nama_produk'    => $request->nama_produk,
             'deskripsi'      => $request->deskripsi,
-            'harga'          => $request->harga
+            'harga'          => $request->harga,
+            'stok'           => $request->stok,
+            'kategori'       => $request->kategori
         ]);
 
         //redirect to index
@@ -91,7 +85,9 @@ class ProductController extends Controller
             'gambar'        => 'image|mimes:jpeg,jpg,png|max:2048',
             'nama_produk'   => 'required',
             'deskripsi'     => 'required',
-            'harga'         => 'required|numeric'
+            'harga'         => 'required|numeric',
+            'stok'          => 'required|numeric',
+            'kategori'      => 'required',
         ]);
 
         //get product by ID
@@ -112,7 +108,9 @@ class ProductController extends Controller
                 'gambar'        => $image->hashName(),
                 'nama_produk'   => $request->nama_produk,
                 'deskripsi'     => $request->deskripsi,
-                'harga'         => $request->harga
+                'harga'         => $request->harga,
+                'stok'          => $request->stok,
+                'kategori'      => $request->kategori
             ]);
 
         } else {
@@ -121,7 +119,9 @@ class ProductController extends Controller
             $product->update([
                 'nama_produk'   => $request->nama_produk,
                 'deskripsi'     => $request->deskripsi,
-                'harga'         => $request->harga
+                'harga'         => $request->harga,
+                'stok'          => $request->stok,
+                'kategori'      => $request->kategori
             ]);
         }
 
@@ -144,7 +144,27 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with(['success' => 'Data Berhasil Dihapus!']);
     }
 
+    public function katalog(Request $request)
+{
+    $search = $request->search;
+    // Gunakan request('kategori') langsung, Laravel otomatis melakukan decode %26 menjadi &
+    $kategori = $request->kategori; 
 
+    $products = Product::when($search, function ($query, $search) {
+            $query->where('nama_produk', 'like', "%{$search}%")
+                  ->orWhere('deskripsi', 'like', "%{$search}%");
+        })
+        ->when($kategori, function ($query, $kategori) {
+            // Kita gunakan where 'like' agar lebih fleksibel terhadap spasi atau karakter khusus
+            return $query->where('kategori', 'like', $kategori);
+        })
+        ->latest()
+        ->paginate(12);
+
+    $products->appends(['search' => $search, 'kategori' => $kategori]);
+
+    return view('products.public.index', compact('products'));
+}
     
 }
 
